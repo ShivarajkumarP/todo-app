@@ -1,8 +1,10 @@
-export default {
-    testEnvironment: "jsdom",
-    moduleFileExtensions: ["js", "jsx"],
+module.exports = {
+    testEnvironment: "jest-environment-jsdom",
     transform: {
-        "^.+\\.(js|jsx)$": "babel-jest"
+        "^.+\\.[jt]sx?$": "babel-jest",
     },
-    setupFilesAfterEnv: ["@testing-library/jest-dom"]
+    moduleNameMapper: {
+        "\\.(css|less|scss|sass)$": "<rootDir>/src/__mocks__/styleMock.js"
+    },
+    setupFilesAfterEnv: ["<rootDir>/setupTests.js"]
 };
